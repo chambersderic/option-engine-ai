@@ -1,0 +1,29 @@
+version: 1
+disable_existing_loggers: False
+formatters:
+  simple:
+    format: "%(asctime)s %(levelname)s %(module)s %(message)s"
+  fancy:
+    format: "%(asctime)s|%(levelname)s|%(module)s.%(funcName)s:%(lineno)-2s|%(message)s"
+
+
+handlers:
+  screen:
+    class: logging.StreamHandler
+    level: DEBUG
+    formatter: fancy
+    stream: ext://sys.stdout
+
+
+loggers:
+  local:
+    level: DEBUG
+    handlers: [screen]
+    propagate: no
+  live:
+    level: INFO
+    propagate: no
+
+root:
+  level: NOTSET
+  handlers: [screen]

@@ -1,0 +1,27 @@
+version: "3.5"
+
+services:
+  option-engine-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile.python.local
+    container_name: option-engine-ai
+    ports:
+      - "80:80"
+      - "8678:8678"
+    volumes: ["./app:/usr/app/"]
+
+  option-engine-ai-redis:
+    image: redis/redis-stack-server:edge
+    hostname: option-engine-ai-redis
+    container_name: option-engine-ai-redis
+    ports:
+      - 6379:6379
+    volumes:
+      - cache:/data
+    environment:
+      - "REDIS_ARGS=--enable-debug-command yes --enable-module-command yes"
+
+volumes:
+  cache:
+    driver: local

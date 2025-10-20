@@ -1,0 +1,36 @@
+# Official image Python3.11 Bullseye.
+FROM python:3.11.3-slim-bullseye
+
+# Install OS dependencies.
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    dumb-init \
+    libffi-dev \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install poetry==1.4.1 uvicorn[standard]==0.21.1
+
+# Set work Directory.
+WORKDIR /usr/app/
+
+# Copy ENV, poetry files, and the project.
+COPY ./poetry.lock ./pyproject.toml /usr/app/
+
+# Install dependecies.
+RUN poetry config virtualenvs.create false && \
+    poetry install --no-dev --no-interaction --no-ansi && \
+    rm -rf ~/.cache/pypoetry/{cache,artifacts}
+
+# Copy the project.
+COPY ./app /usr/app/
+
+# Expose the port.
+EXPOSE 80
+
+# Defining env vars.
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Start the application.
+ENTRYPOINT ["/usr/bin/dumb-init", "--"]
+CMD ["uvicorn", "run_server:app", "--host", "0.0.0.0", "--port", "80"]

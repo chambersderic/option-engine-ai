@@ -1,0 +1,1 @@
+from logging_config.logger_setup import app_logger

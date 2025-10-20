@@ -1,0 +1,10 @@
+{
+    "recommendations": [
+        "njpwerner.autodocstring",
+        "streetsidesoftware.code-spell-checker",
+        "editorconfig.editorconfig",
+        "ms-python.python",
+        "bungcip.better-toml",
+        "tcwalther.cython"
+    ]
+}
